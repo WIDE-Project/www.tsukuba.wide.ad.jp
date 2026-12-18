@@ -11,12 +11,19 @@ WIDE Tsukuba NOC provides a public FTP mirror service.
 
 Domain: [`ftp.tsukuba.wide.ad.jp`](https://ftp.tsukuba.wide.ad.jp/)
 
+[Server and mirror status](https://ftp.tsukuba.wide.ad.jp/status/) · [Past announcements](https://ftp.tsukuba.wide.ad.jp/HISTORY.txt)
+
 ## Usage
 
 ### Downloading OS images
 
 The download locations for each OS image are listed below.
 
+- AlmaLinux
+  - [AlmaLinux 10 (x86_64)](https://ftp.tsukuba.wide.ad.jp/almalinux/10/isos/x86_64/)
+  - [AlmaLinux 9 (x86_64)](https://ftp.tsukuba.wide.ad.jp/almalinux/9/isos/x86_64/)
+- Alpine Linux
+  - [Latest stable release](https://ftp.tsukuba.wide.ad.jp/alpine/latest-stable/releases/)
 - AOSC OS (Anthon OS)
   - [Downloads](https://ftp.tsukuba.wide.ad.jp/anthon/)
 - Arch Linux
@@ -27,6 +34,8 @@ The download locations for each OS image are listed below.
   - [Latest release (arm64)](https://ftp.tsukuba.wide.ad.jp/debian-cd/current/arm64/iso-cd/)
 - Deepin
   - [Downloads](https://ftp.tsukuba.wide.ad.jp/deepin-cd/)
+- Kali Linux
+  - [Current release](https://ftp.tsukuba.wide.ad.jp/kali-images/current/)
 - Mageia
   - [Downloads](https://ftp.tsukuba.wide.ad.jp/mageia/iso/)
 - MX Linux / antiX
@@ -84,17 +93,17 @@ sudo dnf clean all && sudo dnf makecache
 
 #### Debian
 
-On Debian 13 and later, edit `/etc/apt/sources.list.d/debian.sources` in a typical installation. Do not change `security.debian.org`, because this service does not mirror the Debian security repository.
+On Debian 13 and later, edit `/etc/apt/sources.list.d/debian.sources` in a typical installation. Keep the security update sources at `security.debian.org` or `deb.debian.org/debian-security` unchanged.
 
 ```console
-sudo sed -Ei 's|https?://deb\.debian\.org/debian|https://ftp.tsukuba.wide.ad.jp/debian|g' /etc/apt/sources.list.d/debian.sources
+sudo sed -Ei 's#https?://deb\.debian\.org/debian(/?[[:space:]]|/?$)#https://ftp.tsukuba.wide.ad.jp/debian\1#g' /etc/apt/sources.list.d/debian.sources
 sudo apt update
 ```
 
 On Debian 12 and earlier using the traditional format, use the following commands.
 
 ```console
-sudo sed -Ei 's|https?://deb\.debian\.org/debian|https://ftp.tsukuba.wide.ad.jp/debian|g' /etc/apt/sources.list
+sudo sed -Ei 's#https?://deb\.debian\.org/debian(/?[[:space:]]|/?$)#https://ftp.tsukuba.wide.ad.jp/debian\1#g' /etc/apt/sources.list
 sudo apt update
 ```
 
@@ -125,7 +134,7 @@ sudo urpmi.addmedia --distrib 'https://ftp.tsukuba.wide.ad.jp/mageia/distrib/$RE
 ```
 
 - References
-  - [URPMI - Mageia wiki](https://wiki.mageia.org/en/URPMI#Manually_choosing_a_mirror)
+  - [URPMI - Mageia wiki](https://wiki.mageia.org/en/URPMI)
 
 #### Manjaro Linux
 
@@ -222,5 +231,5 @@ sudo apt update
 ```
 
 - References
-  - [Repositories/Ubuntu - Community Help Wiki](https://help.ubuntu.com/community/Repositories/Ubuntu#Download_Server)
+  - [Install and manage packages – Ubuntu Server](https://ubuntu.com/server/docs/how-to/software/package-management/)
   - [Tsukuba WIDE : Ubuntu](https://launchpad.net/ubuntu/+mirror/ftp.tsukuba.wide.ad.jp-archive)

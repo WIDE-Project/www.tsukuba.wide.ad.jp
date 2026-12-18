@@ -2,20 +2,25 @@
 title = "Zig Community Mirror Service (Experimental)"
 +++
 
-WIDE Tsukuba NOC provides a mirror service for the [Zig programming language](https://ziglang.org/).
+WIDE Tsukuba NOC provides an experimental mirror of [Zig](https://ziglang.org/) archives and signatures at `zig.tsukuba.wide.ad.jp`.
 
-Domain name: `zig.tsukuba.wide.ad.jp`
+## Listing status
 
-## Notice
+On March 12, 2026, the Zig maintainers [removed our mirror](https://github.com/ziglang/www.ziglang.org/pull/590#issuecomment-4046712047) from the [community mirror list](https://ziglang.org/download/community-mirrors.txt) after some downloads failed partway through. As of December 18, 2026, the mirror remains unlisted and is available for direct downloads.
 
-As also stated in the "Security Notice" section of [Community Mirrors ⚡ Zig Programming Language](https://ziglang.org/download/community-mirrors/), please make sure to verify the minisign signature of any downloaded tarball before use.
+## How to download
 
-## Software Used
+Find the filename on the [Zig download page](https://ziglang.org/download/) and append it to `https://zig.tsukuba.wide.ad.jp/`. Append `.minisig` to the archive URL to download the signature.
 
-At present (as of 2026/02/27), the mirror is implemented using the open-source software [go-mirror-zig](https://github.com/SavaLione/go-mirror-zig).
+For example, these are the URLs for Zig 0.17.1 for Linux x86_64.
 
-We would like to thank Savelii Pototskii, the author of this software.
+- `https://zig.tsukuba.wide.ad.jp/zig-x86_64-linux-0.17.1.tar.xz`
+- `https://zig.tsukuba.wide.ad.jp/zig-x86_64-linux-0.17.1.tar.xz.minisig`
 
-## References
+**Always verify the minisign signature with the public key on the Zig download page before using an archive.** Check that the `file:` field in the verified comment matches the filename you requested. See [Zig’s instructions for using mirrors](https://ziglang.org/download/community-mirrors/) for details.
 
-- [Community Mirrors ⚡ Zig Programming Language](https://ziglang.org/download/community-mirrors/)
+If a file is not in the cache, the first request may take some time. If a download fails, try another mirror from the list.
+
+## Software
+
+We launched the service using [go-mirror-zig](https://github.com/SavaLione/go-mirror-zig). We thank its author, Savelii Pototskii.

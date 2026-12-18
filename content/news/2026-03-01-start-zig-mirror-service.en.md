@@ -3,17 +3,15 @@ title = "Zig language mirror service started (beta)"
 date = 2026-03-01
 +++
 
-WIDE Tsukuba NOC started a beta mirror service for the Zig language ([https://ziglang.org/](https://ziglang.org/)) on 2026/02/27.
+WIDE Tsukuba NOC launched a beta mirror for [Zig](https://ziglang.org/) on February 27, 2026. The Zig maintainers [added the mirror to the community list](https://github.com/ziglang/www.ziglang.org/pull/590) on February 28.
 
-Also, since 2026/02/29, this mirror service has been officially listed and is actually referenced by various Zig tools. (Reference: [https://github.com/ziglang/www.ziglang.org/pull/590](https://github.com/ziglang/www.ziglang.org/pull/590))
+**Update on December 18, 2026** — On March 12, 2026, the maintainers [removed our mirror from the list](https://github.com/ziglang/www.ziglang.org/pull/590#issuecomment-4046712047) after some downloads failed partway through. See the [Zig mirror service page](/en/zig-mirror/) for the current status and direct download instructions.
 
-For more details, please refer to the [Zig community mirror service page](/en/zig-mirror).
-
-## Why this service matters
+## Why we launched the mirror
 
 The Zig Software Foundation, which operates the Zig language project, announced a migration from AWS binary hosting to self-hosting due to rising costs: [Migrating to Self-Hosting: Why We Did It and How](https://ziglang.org/news/migrate-to-self-hosting/).
 
-However, that environment appears to have a drawback: download speeds from Japan are very slow. A simple DNS lookup for `ziglang.org` suggests the server is hosted in Germany by [Hetzner](https://www.hetzner.com/), and latency from Japan is on the order of a few hundred milliseconds.
+At launch, downloads from Japan could be slow. In March 2026, DNS records suggested that [Hetzner](https://www.hetzner.com/) hosted `ziglang.org` in Germany, and latency from Japan was several hundred milliseconds.
 
 For at least automated tooling, Zig strongly recommends using community mirrors with signature verification. Hosting community mirror servers is also encouraged.
 
@@ -25,7 +23,7 @@ Even with these limitations, by joining this ecosystem, WIDE Tsukuba NOC can off
 
 ## Why it is separate from our FTP service
 
-Ideally, this kind of mirror service would be provided through our existing [FTP mirror server](/en/ftp-server). However, this service has special requirements, such as per-build mirroring and parsing request paths to construct upstream (`ziglang.org`) URLs, so we publish it as an independent service.
+Ideally, this kind of mirror service would be provided through our existing [FTP mirror server](/en/ftp-server/). However, this service has special requirements, such as per-build mirroring and parsing request paths to construct upstream (`ziglang.org`) URLs, so we publish it as an independent service.
 
 In practice, "proxy" is more accurate than "mirror." The response to the first request can take a very long time[^2], but subsequent requests become faster by using cached data.
 

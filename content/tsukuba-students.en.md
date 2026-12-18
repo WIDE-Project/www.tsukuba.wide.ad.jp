@@ -2,7 +2,7 @@
 title = "For University of Tsukuba Members"
 +++
 
-This page provides participation guidance for members of the University of Tsukuba who are interested in the WIDE Project.
+This guide explains how members of the University of Tsukuba can join the WIDE Project.
 
 ## Participation
 

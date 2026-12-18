@@ -1,5 +1,5 @@
 +++
-title = "[Notice] Network outage due to core switch replacement work"
+title = "[Resolved] Network interruption during core switch replacement"
 date = 2026-08-18
 [taxonomies]
 tags = ["maintenance"]

@@ -11,12 +11,19 @@ WIDE つくばNOCでは公開FTPミラーサービスを提供しています。
 
 ドメイン名 : [`ftp.tsukuba.wide.ad.jp`](https://ftp.tsukuba.wide.ad.jp/)
 
+[サーバーの稼働状況とミラーの同期状況](https://ftp.tsukuba.wide.ad.jp/status/)・[過去のお知らせ](https://ftp.tsukuba.wide.ad.jp/HISTORY.txt)
+
 ## 使用方法
 
 ### OSイメージをダウンロードする
 
 各OSイメージのダウンロード先は次のとおりです。
 
+- AlmaLinux
+  - [AlmaLinux 10 (x86_64)](https://ftp.tsukuba.wide.ad.jp/almalinux/10/isos/x86_64/)
+  - [AlmaLinux 9 (x86_64)](https://ftp.tsukuba.wide.ad.jp/almalinux/9/isos/x86_64/)
+- Alpine Linux
+  - [最新安定版](https://ftp.tsukuba.wide.ad.jp/alpine/latest-stable/releases/)
 - AOSC OS (Anthon OS)
   - [ダウンロード先](https://ftp.tsukuba.wide.ad.jp/anthon/)
 - Arch Linux
@@ -27,6 +34,8 @@ WIDE つくばNOCでは公開FTPミラーサービスを提供しています。
   - [最新版 (arm64)](https://ftp.tsukuba.wide.ad.jp/debian-cd/current/arm64/iso-cd/)
 - Deepin
   - [ダウンロード先](https://ftp.tsukuba.wide.ad.jp/deepin-cd/)
+- Kali Linux
+  - [最新版](https://ftp.tsukuba.wide.ad.jp/kali-images/current/)
 - Mageia
   - [ダウンロード先](https://ftp.tsukuba.wide.ad.jp/mageia/iso/)
 - MX Linux / antiX
@@ -84,17 +93,17 @@ sudo dnf clean all && sudo dnf makecache
 
 #### Debian
 
-Debian 13以降では、通常`/etc/apt/sources.list.d/debian.sources`を変更します。セキュリティ更新用の`security.debian.org`は本ミラーの対象外なので変更しません。
+Debian 13以降では、通常`/etc/apt/sources.list.d/debian.sources`を変更します。セキュリティ更新用の `security.debian.org` や `deb.debian.org/debian-security` は変更しません。
 
 ```console
-sudo sed -Ei 's|https?://deb\.debian\.org/debian|https://ftp.tsukuba.wide.ad.jp/debian|g' /etc/apt/sources.list.d/debian.sources
+sudo sed -Ei 's#https?://deb\.debian\.org/debian(/?[[:space:]]|/?$)#https://ftp.tsukuba.wide.ad.jp/debian\1#g' /etc/apt/sources.list.d/debian.sources
 sudo apt update
 ```
 
 Debian 12以前で従来形式を使用している場合は、次のコマンドを使用します。
 
 ```console
-sudo sed -Ei 's|https?://deb\.debian\.org/debian|https://ftp.tsukuba.wide.ad.jp/debian|g' /etc/apt/sources.list
+sudo sed -Ei 's#https?://deb\.debian\.org/debian(/?[[:space:]]|/?$)#https://ftp.tsukuba.wide.ad.jp/debian\1#g' /etc/apt/sources.list
 sudo apt update
 ```
 
@@ -125,7 +134,7 @@ sudo urpmi.addmedia --distrib 'https://ftp.tsukuba.wide.ad.jp/mageia/distrib/$RE
 ```
 
 - 参考資料
-  - [URPMI - Mageia wiki](https://wiki.mageia.org/en/URPMI#Manually_choosing_a_mirror)
+  - [URPMI - Mageia wiki](https://wiki.mageia.org/en/URPMI)
 
 #### Manjaro Linux
 
@@ -222,5 +231,5 @@ sudo apt update
 ```
 
 - 参考資料
-  - [Repositories/Ubuntu - Community Help Wiki](https://help.ubuntu.com/community/Repositories/Ubuntu#Download_Server)
+  - [Install and manage packages – Ubuntu Server](https://ubuntu.com/server/docs/how-to/software/package-management/)
   - [Tsukuba WIDE : Ubuntu](https://launchpad.net/ubuntu/+mirror/ftp.tsukuba.wide.ad.jp-archive)
